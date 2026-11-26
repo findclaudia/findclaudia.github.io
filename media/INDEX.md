@@ -1,0 +1,23 @@
+# Peças de marketing do Find Claudia (URLs públicas)
+
+- https://findclaudia.github.io/media/INDEX.md
+- https://findclaudia.github.io/media/carrossel-como-jogar/1-regra-linha-coluna-cor.png
+- https://findclaudia.github.io/media/carrossel-como-jogar/2-nunca-encostam.png
+- https://findclaudia.github.io/media/carrossel-como-jogar/3-toque-duplo-sem-chute.png
+- https://findclaudia.github.io/media/posts/post-customizacao.png
+- https://findclaudia.github.io/media/posts/post-diario.png
+- https://findclaudia.github.io/media/posts/post-gratis-sem-anuncios.png
+- https://findclaudia.github.io/media/posts/post-modo-dificil.png
+- https://findclaudia.github.io/media/reels/reel-1-onde-esta-a-claudia.mp4
+- https://findclaudia.github.io/media/reels/reel-2-reacoes.mp4
+- https://findclaudia.github.io/media/reels/reel-3-gameplay.mp4
+- https://findclaudia.github.io/media/reels/reel-5-propaganda-30s-EN.mp4
+- https://findclaudia.github.io/media/reels/reel-5-propaganda-30s-PT.mp4
+- https://findclaudia.github.io/media/reels/reel-6-jogo-real-30s-PT.mp4
+- https://findclaudia.github.io/media/reels/reel-7-novidades-1.4-EN.mp4
+- https://findclaudia.github.io/media/reels/reel-7-novidades-1.4-PT.mp4
+- https://findclaudia.github.io/media/reels/reel-8-anuncio-app-EN.mp4
+- https://findclaudia.github.io/media/reels/reel-8-anuncio-app-PT.mp4
+- https://findclaudia.github.io/media/reels/resolvendo-6x6-9x16-en.mp4
+- https://findclaudia.github.io/media/reels/resolvendo-6x6-9x16-pt.mp4
+- https://findclaudia.github.io/media/stories/story-diario.png
