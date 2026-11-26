@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find Claudia — Cute logic puzzle, no guessing</title>
+<meta name="description" content="Find Claudia is a cute logic puzzle for iPhone: one Claudia per row, column and color, never touching. 10,000 levels, mini-lessons, a mascot with opinions. Free, no ads, no data collected.">
+<meta property="og:title" content="Find Claudia — Cute logic puzzle, no guessing">
+<meta property="og:description" content="10,000 levels of pure logic with a mascot who has opinions. Free on the App Store. No ads, no account, no data collected.">
+<meta property="og:image" content="assets/icon-512.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ece6ff">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --lav:#ece6ff; --peach:#ffe9dc; --mint:#e3f3ea; --vanilla:#fff4d6;
+    --dark:#1d1b1f; --ink:#2b1d22; --soft:#5a4650;
+    --orange:#f5893a; --orange-dk:#c45f22; --white:#fff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Nunito,Poppins,system-ui,sans-serif;font-weight:700;color:var(--ink);background:var(--lav);line-height:1.5}
+  a{color:inherit}
+  img,svg{display:block;max-width:100%}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-weight:900;line-height:1.1;margin:0}
+  h2{font-size:clamp(28px,4vw,40px)}
+  p{margin:0}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(236,230,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(43,29,34,.06)}
+  nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;text-decoration:none}
+  .brand img{width:34px;height:34px;border-radius:9px}
+  nav ul{display:flex;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px}
+  nav ul a{text-decoration:none;color:var(--soft)}
+  nav ul a:hover{color:var(--ink)}
+  .lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;font-size:13px;font-weight:900}
+  .lang button{border:0;background:transparent;padding:4px 10px;font:inherit;cursor:pointer;color:var(--ink)}
+  .lang button.on{background:var(--ink);color:var(--lav)}
+  @media (max-width:700px){nav ul{display:none}}
+
+  /* pill CTA */
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;text-decoration:none;font-weight:900;text-transform:uppercase;letter-spacing:.04em;padding:14px 26px;border-radius:999px;box-shadow:0 4px 0 var(--orange-dk);transition:transform .08s}
+  .pill:hover{transform:translateY(-1px)}
+  .pill:active{transform:translateY(3px);box-shadow:0 1px 0 var(--orange-dk)}
+  .pill.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+  .pill.ghost:active{box-shadow:inset 0 0 0 2px var(--ink)}
+
+  /* hero */
+  .hero{padding:56px 0 24px;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+  .hero h1{font-size:clamp(38px,6vw,64px)}
+  .hero h1 span{color:var(--orange)}
+  .hero .lead{font-size:clamp(17px,2vw,21px);color:var(--soft);margin:18px 0 26px;max-width:520px}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .ctas small{color:var(--soft);font-weight:800}
+  .facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .facts span{background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;color:var(--soft)}
+  .claudia-stage{position:relative;display:flex;justify-content:center}
+  .claudia-stage .blob{position:absolute;inset:8% 10% 4%;background:var(--peach);border-radius:46% 54% 50% 50%/55% 45% 55% 45%;z-index:0}
+  .claudia-stage img{position:relative;z-index:1;width:min(340px,80%)}
+  .bubble{position:absolute;z-index:2;top:2%;right:4%;background:#fff;border-radius:18px;padding:10px 14px;font-size:14px;font-weight:800;box-shadow:0 6px 20px rgba(43,29,34,.12);max-width:200px}
+  .bubble:after{content:"";position:absolute;left:-8px;bottom:14px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+  @media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.claudia-stage{order:-1}.claudia-stage img{width:min(260px,70%)}.hero{padding-top:28px}}
+
+  /* flags */
+  .flags{padding:40px 0}
+  .flags .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:#fff;border-radius:22px;padding:24px;box-shadow:0 2px 0 rgba(43,29,34,.06)}
+  .card .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+  .card h3{font-size:20px;margin-bottom:8px}
+  .card p{color:var(--soft);font-size:15px}
+  @media (max-width:760px){.flags .grid{grid-template-columns:1fr}}
+
+  /* dark band with screenshots */
+  .shots{background:var(--dark);color:#fff;padding:56px 0}
+  .shots h2{color:#fff}
+  .shots .sub{color:#c9bfcf;margin:10px 0 28px;max-width:560px}
+  .strip{display:flex;gap:16px;overflow-x:auto;padding:6px 20px 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#5a4650 transparent}
+  .strip figure{flex:0 0 auto;margin:0;scroll-snap-align:center;width:220px}
+  .strip img{width:100%;height:auto;border-radius:26px;border:4px solid #2d2a31;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .strip figcaption{font-size:13px;color:#c9bfcf;text-align:center;margin-top:10px;font-weight:800}
+  @media (max-width:500px){.strip figure{width:180px}}
+
+  /* features list */
+  .feat{padding:56px 0}
+  .feat .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:26px}
+  .feat li{list-style:none;background:#fff;border-radius:18px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+  .feat ul{margin:0;padding:0}
+  .feat .dot{flex:0 0 36px;height:36px;border-radius:12px;background:var(--vanilla);display:grid;place-items:center;font-size:18px}
+  .feat b{display:block;font-weight:900}
+  .feat span{color:var(--soft);font-size:15px}
+  @media (max-width:700px){.feat .grid{grid-template-columns:1fr}}
+
+  /* how to play */
+  .how{padding:56px 0;background:var(--mint)}
+  .how .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+  .how .step{background:#fff;border-radius:22px;padding:22px}
+  .how .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;margin-bottom:12px}
+  .how .step h3{font-size:19px;margin-bottom:10px}
+  .how .step p{color:var(--soft);font-size:15px}
+  .mini{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:150px;margin:14px 0 4px}
+  .mini i{aspect-ratio:1;border-radius:6px;display:grid;place-items:center}
+  .mini i img{width:70%}
+  @media (max-width:760px){.how .grid{grid-template-columns:1fr}}
+
+  /* quotes */
+  .quotes{padding:56px 0}
+  .quotes .row{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+  .quotes img{width:180px}
+  .quotes ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .quotes li{background:#fff;border-radius:18px 18px 18px 4px;padding:12px 18px;font-weight:800;width:fit-content;max-width:100%}
+  .quotes .cap{color:var(--soft);font-size:14px;margin-top:14px}
+  @media (max-width:600px){.quotes .row{grid-template-columns:1fr}.quotes img{width:140px}}
+
+  /* final CTA */
+  .final{background:var(--dark);color:#fff;padding:64px 0;text-align:center}
+  .final h2{color:#fff;margin-bottom:10px}
+  .final p{color:#c9bfcf;margin-bottom:26px}
+  .final img{width:96px;height:96px;border-radius:24px;margin:0 auto 20px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+
+  footer{padding:28px 0;font-size:14px;color:var(--soft)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;align-items:center}
+  footer a{color:var(--soft)}
+  [data-lang]:not(.show){display:none !important}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/icon-512.png" alt=""> Find Claudia</a>
+    <ul>
+      <li><a href="#features"><span data-lang="en">What's inside</span><span data-lang="pt">O que tem</span></a></li>
+      <li><a href="#how"><span data-lang="en">How to play</span><span data-lang="pt">Como jogar</span></a></li>
+      <li><a href="privacy.html"><span data-lang="en">Privacy</span><span data-lang="pt">Privacidade</span></a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="en">EN</button>
+      <button type="button" data-set="pt">PT</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1 data-lang="en">Cute logic puzzle.<br><span>No guessing.</span></h1>
+      <h1 data-lang="pt">Puzzle de lógica fofo.<br><span>Sem chute.</span></h1>
+      <p class="lead" data-lang="en">Find Claudia on every board using logic only — one Claudia per row, column and color, never touching. 10,000 levels, mini-lessons that teach every trick, and a mascot who has opinions about your moves.</p>
+      <p class="lead" data-lang="pt">Ache a Claudia em cada tabuleiro só com lógica — uma Claudia por linha, coluna e cor, nunca encostando. 10.000 níveis, mini-aulas que ensinam cada truque e uma mascote com opinião sobre as suas jogadas.</p>
+      <div class="ctas">
+        <a class="pill" href="https://apps.apple.com/app/id6836921988" rel="noopener"><span data-lang="en">Free on the App Store</span><span data-lang="pt">Grátis na App Store</span></a>
+        <small data-lang="en">Android: coming soon</small>
+        <small data-lang="pt">Android: em breve</small>
+      </div>
+      <div class="facts">
+        <span data-lang="en">No ads</span><span data-lang="pt">Sem anúncios</span>
+        <span data-lang="en">No account</span><span data-lang="pt">Sem conta</span>
+        <span data-lang="en">Data not collected</span><span data-lang="pt">Não coleta dados</span>
+        <span data-lang="en">Works offline</span><span data-lang="pt">Funciona offline</span>
+        <span>EN · PT</span>
+      </div>
+    </div>
+    <div class="claudia-stage">
+      <div class="blob"></div>
+      <div class="bubble"><span data-lang="en">Wrong tile! Use logic, not luck.</span><span data-lang="pt">Casa errada! Use lógica, não sorte.</span></div>
+      <img src="assets/claudia-neutra.svg" alt="Claudia, the game's mascot, holding her book">
+    </div>
+  </div>
+</header>
+
+<section class="flags">
+  <div class="wrap grid">
+    <div class="card">
+      <div class="ico" style="background:var(--peach)">💬</div>
+      <h3 data-lang="en">Claudia has opinions</h3><h3 data-lang="pt">A Claudia tem opinião</h3>
+      <p data-lang="en">She reacts to every move — a little smug when you're right, a little dramatic when you're not. You dress her up too: outfits, hairstyles, hairpins, backdrops.</p>
+      <p data-lang="pt">Ela reage a cada jogada — meio convencida quando você acerta, meio dramática quando erra. E você veste ela: roupas, cabelos, presilhas, cenários.</p>
+    </div>
+    <div class="card">
+      <div class="ico" style="background:var(--mint)">🧠</div>
+      <h3 data-lang="en">Hints that teach</h3><h3 data-lang="pt">Dicas que ensinam</h3>
+      <p data-lang="en">Every board closes with logic alone. Hints explain the reasoning instead of handing you the answer, and seven mini-lessons teach each technique one at a time.</p>
+      <p data-lang="pt">Todo tabuleiro fecha só com lógica. As dicas explicam o raciocínio em vez de entregar a resposta, e sete mini-aulas ensinam cada técnica, uma por vez.</p>
+    </div>
+    <div class="card">
+      <div class="ico" style="background:var(--vanilla)">🧡</div>
+      <h3 data-lang="en">Honestly free</h3><h3 data-lang="pt">Grátis de verdade</h3>
+      <p data-lang="en">No ads between levels, no account to create, nothing tracked. The App Store label says "Data Not Collected" — and it means it.</p>
+      <p data-lang="pt">Sem anúncio entre as fases, sem conta para criar, nada rastreado. O rótulo da App Store diz "Dados não coletados" — e é isso mesmo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="shots" id="shots">
+  <div class="wrap">
+    <h2 data-lang="en">Straight from the game</h2><h2 data-lang="pt">Direto do jogo</h2>
+    <p class="sub" data-lang="en">Campaign map, lessons, the shop, the Daily and a light mode for daytime people.</p>
+    <p class="sub" data-lang="pt">Mapa da campanha, aulas, loja, Diário e um modo claro para quem joga de dia.</p>
+  </div>
+  <div class="strip" id="strip"></div>
+</section>
+
+<section class="feat" id="features">
+  <div class="wrap">
+    <h2 data-lang="en">What's inside</h2><h2 data-lang="pt">O que tem no jogo</h2>
+    <ul class="grid">
+      <li><div class="dot">🗺️</div><div><b data-lang="en">10,000-level campaign</b><b data-lang="pt">Campanha com 10.000 níveis</b><span data-lang="en">Boards from 4×4 to 9×9 on a journey that mixes light boards with real challenges — and a boss every ten levels.</span><span data-lang="pt">Tabuleiros do 4×4 ao 9×9 numa jornada que mistura fases leves e desafios de verdade — com um chefe a cada dez níveis.</span></div></li>
+      <li><div class="dot">📖</div><div><b data-lang="en">Seven mini-lessons</b><b data-lang="pt">Sete mini-aulas</b><span data-lang="en">Each one teaches a single logic trick, from "last free tile" to spotting a contradiction.</span><span data-lang="pt">Cada uma ensina um truque de lógica, da "última casa livre" até achar uma contradição.</span></div></li>
+      <li><div class="dot">⭐</div><div><b data-lang="en">Stars and coins</b><b data-lang="pt">Estrelas e moedas</b><span data-lang="en">Fewer mistakes, more stars, more coins. No timer in the campaign — think as long as you like.</span><span data-lang="pt">Quanto menos erros, mais estrelas e mais moedas. Sem relógio na campanha — pense o tempo que quiser.</span></div></li>
+      <li><div class="dot">👗</div><div><b data-lang="en">A shop you unlock by playing</b><b data-lang="pt">Uma loja que você destrava jogando</b><span data-lang="en">Outfits, hairstyles, hairpins, things for her to hold, full-screen backdrops, board symbols and themes — bought with coins you earn.</span><span data-lang="pt">Roupas, cabelos, presilhas, objetos para ela segurar, ambientes em tela cheia, símbolos e temas de tabuleiro — comprados com as moedas que você ganha.</span></div></li>
+      <li><div class="dot">📅</div><div><b data-lang="en">The Daily</b><b data-lang="pt">O Diário</b><span data-lang="en">One board a day, the same for everyone, with a streak to keep and 30 coins for a win.</span><span data-lang="pt">Um tabuleiro por dia, igual para todo mundo, com sequência para manter e 30 moedas por vitória.</span></div></li>
+      <li><div class="dot">🌗</div><div><b data-lang="en">Light and dark mode</b><b data-lang="pt">Modo claro e escuro</b><span data-lang="en">Plus an accessible board theme, haptics, the game's own music and sound effects that play even on silent.</span><span data-lang="pt">Além de um tema de tabuleiro acessível, vibração, música própria e efeitos que tocam mesmo no silencioso.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2 data-lang="en">How to play</h2><h2 data-lang="pt">Como jogar</h2>
+    <div class="grid">
+      <div class="step">
+        <div class="n">1</div>
+        <h3 data-lang="en">One Claudia per row, column and color</h3><h3 data-lang="pt">Uma Claudia por linha, coluna e cor</h3>
+        <div class="mini" aria-hidden="true"><i style="background:#ffd9a8"><img src="assets/mark-gatinho.svg" alt=""></i><i style="background:#ffd9a8"></i><i style="background:#c8e6c9"></i><i style="background:#c8e6c9"></i><i style="background:#c8e6c9"></i><i style="background:#ffd9a8"></i><i style="background:#ffd9a8"></i><i style="background:#c8e6c9"><img src="assets/mark-gatinho.svg" alt=""></i><i style="background:#f8bbd0"></i><i style="background:#f8bbd0"></i><i style="background:#bbdefb"></i><i style="background:#ffd9a8"></i><i style="background:#c8e6c9"></i><i style="background:#f8bbd0"></i><i style="background:#f8bbd0"><img src="assets/mark-gatinho.svg" alt=""></i><i style="background:#bbdefb"></i><i style="background:#bbdefb"><img src="assets/mark-gatinho.svg" alt=""></i><i style="background:#fff3b0"></i><i style="background:#fff3b0"></i><i style="background:#f8bbd0"></i><i style="background:#bbdefb"></i><i style="background:#bbdefb"></i><i style="background:#fff3b0"></i><i style="background:#fff3b0"><img src="assets/mark-gatinho.svg" alt=""></i><i style="background:#fff3b0"></i></div>
+        <p data-lang="en">Every row, every column and every colored region hides exactly one Claudia.</p>
+        <p data-lang="pt">Cada linha, cada coluna e cada região colorida esconde exatamente uma Claudia.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3 data-lang="en">They never touch</h3><h3 data-lang="pt">Elas nunca se encostam</h3>
+        <p data-lang="en">Not side by side, not diagonally. That single rule is what makes every board solvable by thinking, not by trying.</p>
+        <p data-lang="pt">Nem de lado, nem na diagonal. É essa regra que faz todo tabuleiro fechar pensando, não tentando.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3 data-lang="en">Tap to cross out, tap twice to place</h3><h3 data-lang="pt">Toque para riscar, dois toques para marcar</h3>
+        <p data-lang="en">Cross out what's impossible, place a Claudia when you're sure. Stuck? Ask for a hint — it tells you why, not just where.</p>
+        <p data-lang="pt">Risque o que é impossível e marque a Claudia quando tiver certeza. Travou? Peça uma dica — ela diz o porquê, não só onde.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quotes">
+  <div class="wrap row">
+    <img src="assets/claudia-convencida.svg" alt="Claudia looking smug">
+    <div>
+      <h2 data-lang="en">Things she will say to you</h2><h2 data-lang="pt">Coisas que ela vai dizer</h2>
+      <ul style="margin-top:16px">
+        <li data-lang="en">Not bad… for you.</li><li data-lang="pt">Nada mal… pra você.</li>
+        <li data-lang="en">…Okay. That was kind of cool. Kind of.</li><li data-lang="pt">…Tá. Isso foi meio legal. Meio.</li>
+        <li data-lang="en">One wrong guess and it's over~ That's Hard mode, dummy.</li><li data-lang="pt">Um chute errado e acabou~ É o modo Difícil, bobinho.</li>
+      </ul>
+      <p class="cap" data-lang="en">Lines from the actual game. She warms up to you eventually. Probably.</p>
+      <p class="cap" data-lang="pt">Falas do jogo de verdade. Uma hora ela se afeiçoa. Provavelmente.</p>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <img src="assets/icon-512.png" alt="Find Claudia app icon">
+    <h2 data-lang="en">Free on the App Store</h2><h2 data-lang="pt">Grátis na App Store</h2>
+    <p data-lang="en">No ads, no account, no data collected. Made by one person who really likes logic puzzles.</p>
+    <p data-lang="pt">Sem anúncio, sem conta, sem coleta de dados. Feito por uma pessoa só que gosta muito de puzzle de lógica.</p>
+    <a class="pill" href="https://apps.apple.com/app/id6836921988" rel="noopener"><span data-lang="en">Download for iPhone</span><span data-lang="pt">Baixar para iPhone</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y"></span> Find Claudia</span>
+    <span><a href="privacy.html"><span data-lang="en">Privacy policy</span><span data-lang="pt">Política de privacidade</span></a> · <a href="mailto:findtheclaudia@gmail.com"><span data-lang="en">Support</span><span data-lang="pt">Suporte</span></a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var caps={
+    en:["Home","Campaign map","A lesson","Three stars","The shop","Outfits","Backdrops","The Daily","Light mode"],
+    pt:["Início","Mapa da campanha","Uma aula","Três estrelas","A loja","Roupas","Ambientes","O Diário","Modo claro"]
+  };
+  function setLang(l){
+    document.documentElement.lang = l==='pt'?'pt-BR':'en';
+    document.querySelectorAll('[data-lang]').forEach(function(el){ el.classList.toggle('show', el.getAttribute('data-lang')===l); });
+    document.querySelectorAll('.lang button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-set')===l); });
+    var strip=document.getElementById('strip'); strip.innerHTML='';
+    for(var i=1;i<=9;i++){
+      var f=document.createElement('figure');
+      f.innerHTML='<img loading="lazy" src="assets/shots/'+l+'/'+i+'.webp" width="600" height="1304" alt="'+caps[l][i-1]+'"><figcaption>'+caps[l][i-1]+'</figcaption>';
+      strip.appendChild(f);
+    }
+    try{ localStorage.setItem('fc-lang', l); }catch(e){}
+  }
+  var saved=null; try{ saved=localStorage.getItem('fc-lang'); }catch(e){}
+  var nav=(navigator.language||'en').toLowerCase();
+  setLang(saved || (nav.indexOf('pt')===0?'pt':'en'));
+  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-set')); }); });
+  document.getElementById('y').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
